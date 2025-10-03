@@ -12,6 +12,11 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(main src/main.cpp)
-target_compile_features(main PRIVATE cxx_std_17)
-target_link_libraries(main PRIVATE SFML::Graphics)
+add_executable(speck src/main.cpp
+        src/head/particle.h
+        src/head/engine/engine.h
+        src/head/particle_system.h
+        src/head/constants.h
+)
+target_compile_features(speck PRIVATE cxx_std_17)
+target_link_libraries(speck PRIVATE SFML::Graphics SFML::System)
